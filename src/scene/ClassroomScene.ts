@@ -11,6 +11,11 @@ import {
   CHARACTER_VISUAL_SPECS,
   EXPRESSION_LABELS,
 } from '../data/characterSpecs';
+import {
+  PRIMARY_CHARACTER_PRODUCTION,
+  type CharacterProductionSpec,
+  isPrimaryCharacter,
+} from '../data/characterProduction';
 import {CHARACTERS} from '../data/dialogueScript';
 import {AI_SPECIALISTS} from '../data/specialists';
 import type {
@@ -279,6 +284,7 @@ function drawBadgeCanvas(
 
 interface CharacterStandeeRig {
   id: CharacterId;
+  production: CharacterProductionSpec | null;
   root: THREE.Group;
   standeeGroup: THREE.Group;
   haloMesh: THREE.Mesh;
@@ -774,6 +780,9 @@ export class ClassroomScene extends xb.Script {
     placements.forEach((p, idx) => {
       const profile = CHARACTERS[p.id];
       const spec = CHARACTER_VISUAL_SPECS[p.id];
+      const production = isPrimaryCharacter(p.id)
+        ? PRIMARY_CHARACTER_PRODUCTION[p.id]
+        : null;
       const accentHex = new THREE.Color(profile.accentColor);
       const root = new THREE.Group();
       root.position.set(p.x, 0, p.z);
@@ -894,6 +903,7 @@ export class ClassroomScene extends xb.Script {
       this.add(root);
       this.characterRigs.set(p.id, {
         id: p.id,
+        production,
         root,
         standeeGroup,
         haloMesh,
@@ -1237,11 +1247,17 @@ export class ClassroomScene extends xb.Script {
         rig.expressionPulse = Math.max(0, rig.expressionPulse - dt * 2.2);
       }
 
-      const pulseBoost = Math.sin(rig.expressionPulse * Math.PI) * 0.08;
+      const production = rig.production;
+      const pulseDuration = production?.animation.expressionPulseSec ?? 0.45;
+      const pulseBoost = Math.sin(
+        Math.min(1, rig.expressionPulse / pulseDuration) * Math.PI,
+      ) * 0.08;
       const targetScale = (isSpeaking ? 1.09 : 1.0) + pulseBoost;
       const targetY = isSpeaking
-        ? Math.abs(Math.sin(elapsed * 4.8 + rig.phase)) * 0.045
-        : Math.sin(elapsed * 1.4 + rig.phase) * 0.01;
+        ? Math.abs(
+            Math.sin((elapsed * (production?.animation.speakingBobHz ?? 4.8)) + rig.phase),
+          ) * (production?.pose.speakingLift ?? 0.045)
+        : Math.sin((elapsed * (production?.animation.idleBobHz ?? 1.4)) + rig.phase) * 0.01;
 
       const damp = 1 - Math.exp(-8 * dt);
       const nextY = THREE.MathUtils.lerp(
@@ -1261,9 +1277,10 @@ export class ClassroomScene extends xb.Script {
       );
 
       // Expressive subtle tilt during speech or expression change
-      const targetRotZ = isSpeaking
-        ? Math.sin(elapsed * 3.1 + rig.phase) * 0.032
-        : 0;
+      const targetRotZ = (production?.pose.baseRotationZ ?? 0) +
+        (isSpeaking
+          ? Math.sin(elapsed * 3.1 + rig.phase) * (production?.pose.speakingTilt ?? 0.032)
+          : 0);
       rig.standeeGroup.rotation.z = THREE.MathUtils.lerp(
         rig.standeeGroup.rotation.z,
         targetRotZ,

@@ -29,6 +29,7 @@ import {
   EXPRESSION_ORDER,
   VISUAL_STYLE_PALETTE,
 } from '../data/characterSpecs';
+import {PRIMARY_CHARACTER_PRODUCTION} from '../data/characterProduction';
 import {
   generateSatiricalEpisode,
   STUDIO_TOPIC_PRESETS,
@@ -260,6 +261,35 @@ test('character visual specs define 2D cel-shaded style, cartoon mascots, palett
         CHARACTER_VISUAL_SPECS.pak_idan.expressionCaptions[expr][lang].length > 0,
       );
     }
+  }
+});
+
+test('primary character production manifest passes pose, layer, expression, and animation QC', () => {
+  const primary = ['pak_idan', 'kristoper_asnawi', 'asep_sekelekton'] as const;
+  const expectedLayers = [
+    'portrait',
+    'expression_badge',
+    'nameplate',
+    'contact_shadow',
+    'active_halo',
+  ];
+
+  for (const id of primary) {
+    const spec = PRIMARY_CHARACTER_PRODUCTION[id];
+    assert.ok(spec.assetFileName.endsWith('.jpg'));
+    assert.deepEqual(spec.layers, expectedLayers);
+    assert.deepEqual(spec.expressions, EXPRESSION_ORDER);
+    assert.ok(spec.pose.description.length > 0);
+    assert.ok(spec.animation.idleBobHz > 0);
+    assert.ok(spec.animation.speakingBobHz > spec.animation.idleBobHz);
+    assert.ok(spec.animation.expressionPulseSec > 0);
+    assert.deepEqual(spec.qc, {
+      visualAssetPresent: true,
+      fiveExpressionsMapped: true,
+      poseMapped: true,
+      layersMapped: true,
+      animationMapped: true,
+    });
   }
 });
 
