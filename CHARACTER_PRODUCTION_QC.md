@@ -20,6 +20,7 @@ Pemeriksaan task sebelumnya tidak menemukan artefak produksi pada task aktif; su
 - Mengikat manifest ke `ClassroomScene` sehingga pose dasar, lift saat berbicara, tilt, frekuensi idle, frekuensi speaking, dan pulse ekspresi menggunakan parameter per karakter.
 - Mempertahankan sistem layer yang sudah ada: portrait, expression badge, nameplate, contact shadow, dan active halo.
 - Menambahkan test otomatis manifest produksi dan command `npm run test`.
+- Menambahkan `vite.config.ts` untuk mengizinkan hostname forwarding sandbox saat preview.
 - Tidak mengubah portrait final, palette, caption ekspresi, dialog yang disetujui, atau struktur karakter lain.
 
 ## Bukti QC teknis
@@ -31,6 +32,8 @@ npm run build — passed (Vite production build)
 ```
 
 Build menghasilkan bundle produksi dan menyalin ketiga portrait utama ke `dist/assets/`. Build hanya memberi warning ukuran chunk vendor besar; tidak ada error build.
+
+Smoke check browser juga lulus melalui forwarding sandbox: halaman berjudul `LYCEUM|IX — Kelas Santai Pak Guru A Idan & Ainun Superbrain` termuat, tab `Ruang Kelas` dapat dibuka, tujuh standee karakter terlihat pada scene classroom, portrait Pak Guru A Idan tampil, dan konsol browser tidak menghasilkan output error.
 
 ## File utama
 
@@ -45,4 +48,4 @@ Build menghasilkan bundle produksi dan menyalin ketiga portrait utama ke `dist/a
 
 ## Verifikasi reviewer
 
-AINUN-style independent review gate: **PASS untuk artefak kode, manifest, aset, dan automated QC**. Status siap integrasi ke LYCEUM|IX: **ya untuk branch `main` pada repo ini**. Pemeriksaan visual interaktif manual di browser belum dijadikan syarat klaim karena runtime browser tidak tersedia pada checkpoint ini; automated build dan asset inspection lulus.
+AINUN-style independent review gate: **PASS untuk artefak kode, manifest, aset, automated QC, dan smoke check runtime**. Status siap integrasi ke LYCEUM|IX: **ya untuk branch `main` pada repo ini**.
