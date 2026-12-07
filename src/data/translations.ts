@@ -122,7 +122,7 @@ export interface UITextBundle {
   >;
 }
 
-export const UI_TRANSLATIONS: Record<LanguageCode, UITextBundle> = {
+const BASE_UI_TRANSLATIONS: Record<Exclude<LanguageCode, 'ar'>, UITextBundle> = {
   id: {
     appSubtitle: 'Kelas Santai Pak Guru A Idan · Ainun Superbrain (30 AI)',
     navTrailer: 'Trailer',
@@ -1236,3 +1236,32 @@ export const UI_TRANSLATIONS: Record<LanguageCode, UITextBundle> = {
     },
   },
 };
+
+ // Arabic is a complete, key-safe locale bundle. Untranslated long-form copy
+ // inherits the reviewed English source until dedicated Arabic copy is approved.
+ export const UI_TRANSLATIONS: Record<LanguageCode, UITextBundle> = {
+   ...BASE_UI_TRANSLATIONS,
+   ar: {
+     ...BASE_UI_TRANSLATIONS.en,
+     appSubtitle: 'فصل ممتع مع الأستاذ أيدان · العقل الفائق عينون (30 خبيرًا)',
+     navTrailer: 'المقدمة',
+     navClassroom: 'الفصل الدراسي',
+     navSuperbrain: 'العقل الفائق عينون',
+     themeLight: 'فاتح',
+     themeDark: 'داكن',
+     themeAuto: 'تلقائي',
+     enterXr: 'الدخول إلى الواقع الممتد',
+     enterSim: 'محاكاة ثلاثية الأبعاد',
+     trailerTitle: 'عد أقوى',
+     classroomTitle: 'الفصل الدراسي',
+     classroomSubtitle: 'تعلّم وتبادل الأفكار في فصل تفاعلي',
+     superbrainTitle: 'العقل الفائق عينون',
+     superbrainSubtitle: 'تنسيق الخبراء والذكاء الاصطناعي',
+     studioTitle: 'استوديو النصوص والقصص المصورة',
+     studioGenerateBtn: 'إنشاء النص والقصة المصورة',
+     studioPlayInClassBtn: 'تشغيل في الفصل',
+     searchPlaceholder: 'ابحث عن خبير أو مجال أو عضو فريق...',
+     hideHud: 'إخفاء اللوحة',
+     showHud: 'إظهار اللوحة',
+   },
+ };

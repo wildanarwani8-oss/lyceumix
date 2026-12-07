@@ -41,8 +41,8 @@ import {
   getResolutionDimensions,
 } from '../data/exportPackage';
 
-test('supports all 7 required languages with complete UI, export, and trailer copy', () => {
-  const expected = ['id', 'su', 'en', 'ru', 'zh', 'ja', 'ko'];
+test('supports all 8 required languages with complete UI, export, and trailer copy', () => {
+  const expected = ['id', 'su', 'en', 'ar', 'ru', 'zh', 'ja', 'ko'];
   assert.deepEqual(
     SUPPORTED_LANGUAGES.map((l) => l.code),
     expected,

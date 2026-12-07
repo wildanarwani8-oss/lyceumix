@@ -71,6 +71,7 @@ export const SUPPORTED_LANGUAGES: ReadonlyArray<{
   {code: 'id', nativeName: 'Indonesia', flagLabel: 'ID'},
   {code: 'su', nativeName: 'Sunda', flagLabel: 'SU'},
   {code: 'en', nativeName: 'English', flagLabel: 'EN'},
+  {code: 'ar', nativeName: 'العربية', flagLabel: 'AR'},
   {code: 'ru', nativeName: 'Русский', flagLabel: 'RU'},
   {code: 'zh', nativeName: '中文', flagLabel: 'ZH'},
   {code: 'ja', nativeName: '日本語', flagLabel: 'JA'},

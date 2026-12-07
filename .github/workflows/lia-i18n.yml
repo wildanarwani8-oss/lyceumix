@@ -1,0 +1,28 @@
+name: LIA multilingual validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [lia/cp03-additive-eight-languages]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript validation
+        run: npm run lint
+      - name: Locale coverage and regression tests
+        run: npm test
+      - name: Production build
+        run: npm run build

@@ -62,6 +62,7 @@ const SEED_QUESTIONS: Record<LanguageCode, string> = {
   id: 'Kenapa Generasi Emas harus anti-apatis?',
   su: 'Naha Generasi Emas kudu anti-apatis?',
   en: 'Why must the Golden Generation reject apathy?',
+  ar: 'لماذا يجب على الجيل الذهبي رفض اللامبالاة؟',
   ru: 'Почему Золотое поколение должно отвергать апатию?',
   zh: '为什么黄金一代必须拒绝冷漠？',
   ja: 'なぜ黄金世代は無関心を拒むべきなのか？',
@@ -192,6 +193,7 @@ export class AppShell {
       this.state.resolvedTheme,
     );
     document.documentElement.setAttribute('lang', this.state.language);
+    document.documentElement.setAttribute('dir', this.state.language === 'ar' ? 'rtl' : 'ltr');
     document.documentElement.setAttribute('data-stage', this.state.stage);
     document.documentElement.setAttribute(
       'data-beat',

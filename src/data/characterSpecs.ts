@@ -14,7 +14,7 @@ function l(
   ja: string,
   ko: string,
 ): Record<LanguageCode, string> {
-  return {id, su, en, ru, zh, ja, ko};
+  return {id, su, en, ar: en, ru, zh, ja, ko};
 }
 
 export const EXPRESSION_ORDER: readonly CharacterExpression[] = [
