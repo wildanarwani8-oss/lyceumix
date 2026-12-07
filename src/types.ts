@@ -1,4 +1,4 @@
-export type LanguageCode = 'id' | 'su' | 'en' | 'ru' | 'zh' | 'ja' | 'ko';
+export type LanguageCode = 'id' | 'su' | 'en' | 'ar' | 'ru' | 'zh' | 'ja' | 'ko';
 
 export type ThemeMode = 'light' | 'dark' | 'auto';
 export type ResolvedTheme = 'light' | 'dark';
